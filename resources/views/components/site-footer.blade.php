@@ -20,21 +20,6 @@
 @endphp
 
 <footer id="contact" class="bg-primary-dark text-teal-50">
-    <section aria-labelledby="footer-spmb-title" class="border-y border-white/15 bg-primary">
-        <div class="mx-auto flex max-w-7xl flex-col items-start gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <div>
-                <h2 id="footer-spmb-title" class="text-xl font-extrabold text-white sm:text-2xl">Mari Bergabung Bersama Kami!</h2>
-                <p class="mt-1 text-sm leading-6 text-teal-50">Wujudkan generasi cerdas, beriman, dan berakhlakul karimah.</p>
-            </div>
-            @if ($signup)
-                <a href="{{ $footerRegistrationOpen ? $signup : route('announcements') }}" class="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-extrabold text-slate-900 hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-                    {{ $footerRegistrationOpen ? ($isApplicant ? 'Buka Dashboard SPMB' : 'Daftar SPMB') : 'Lihat Pengumuman SPMB' }}
-                    <x-site-icon name="arrow" class="h-4 w-4 shrink-0" />
-                </a>
-            @endif
-        </div>
-    </section>
-
     <div class="mx-auto grid max-w-7xl gap-7 px-4 py-7 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         <section aria-label="Identitas Madrasah" class="min-w-0">
             <a href="{{ route('home') }}" class="inline-flex items-center gap-3 text-sm font-extrabold text-white hover:text-accent">

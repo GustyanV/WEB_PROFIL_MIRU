@@ -17,9 +17,6 @@
         @case('clock')
             <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
             @break
-        @case('arrow')
-            <path d="M4 12h15m-6-6 6 6-6 6"/>
-            @break
         @case('instagram')
             <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>
             @break
