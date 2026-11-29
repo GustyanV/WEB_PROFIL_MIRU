@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login | {{ $siteProfile?->name ?: 'Madrasah' }}</title>
+    <title>@yield('title', 'Login') | {{ $siteProfile?->name ?: 'Madrasah' }}</title>
     <x-site-branding />
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
@@ -34,7 +34,7 @@
                 </div>
                 <p class="hidden border-t border-white/20 pt-5 text-xs leading-6 text-teal-100 lg:block">{{ $siteProfile?->address ?: 'Website Profil Madrasah · SPMB Online' }}</p>
             </section>
-            <section class="flex min-w-0 items-center p-6 sm:p-8 lg:p-10" aria-label="Form login">
+            <section class="flex min-w-0 items-center p-6 sm:p-8 lg:p-10" aria-label="@yield('form-label', 'Form login')">
                 <div class="mx-auto w-full max-w-md">@yield('content')</div>
             </section>
         </div>
