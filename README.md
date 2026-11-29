@@ -1,28 +1,36 @@
-# Website Profil Madrasah + Sistem SPMB Online
+# MI Raudlatul Ulum Jabung Wetan
 
-## Deskripsi
+Website profil madrasah dan Sistem Penerimaan Murid Baru (SPMB) online. Keluarga dapat mengenal madrasah, mengajukan pendaftaran, dan memantau hasilnya. Admin mengelola konten website dan memproses pendaftaran melalui dashboard.
 
-Aplikasi Laravel untuk mengelola website profil madrasah dan Sistem Penerimaan Murid Baru (SPMB) online. Konten website dikelola melalui dashboard admin, sedangkan calon murid dapat mendaftar, mengisi formulir, mengunggah berkas, dan memantau status pendaftaran.
+**[Buka website live](https://web-profil-miru.vercel.app/)** · [Tampilan produk](#tampilan-produk) · [Fitur unggulan](#fitur-unggulan) · [Instalasi lokal](#instalasi-project)
 
-Dokumentasi ini mengikuti implementasi dalam repository. Data madrasah yang tersedia belum seluruhnya terverifikasi sebagai data resmi.
+**Teknologi utama** · Laravel 9 · Blade · Tailwind CSS · Alpine.js · Supabase · Vercel
 
-## Tujuan Project
+## Tampilan Produk
 
-- Menyediakan informasi madrasah yang dapat diperbarui melalui CMS.
-- Memudahkan pendaftaran murid baru dan pengumpulan dokumen.
-- Membantu admin melakukan verifikasi, meminta revisi, dan menetapkan hasil pendaftaran.
-- Menyediakan bukti pendaftaran PDF, verifikasi QR Code, serta laporan CSV.
+[![Beranda MI Raudlatul Ulum Jabung Wetan](docs/screenshots/homepage.png)](https://web-profil-miru.vercel.app/)
 
-## Fitur Utama
+**Beranda madrasah** menampilkan identitas sekolah, banner penerimaan, dan pintasan ke informasi publik.
 
-- Profil madrasah, guru, program unggulan, prestasi, dan ekstrakurikuler.
-- Hero/Banner CMS dengan banner gabungan desktop dan banner mobile opsional.
-- Kegiatan siswa beserta galeri, berita, pengumuman, dan album galeri.
-- Kontak, media sosial, serta pengaturan identitas website.
-- Registrasi dan login pendaftar, formulir SPMB, dan unggah dokumen.
-- Verifikasi, revisi, penerimaan/penolakan, dan riwayat status.
-- Bukti PDF, QR Code, laporan, serta export CSV.
-- Pengelolaan periode, gelombang SPMB, dan akun admin.
+| Halaman SPMB | Dashboard Pendaftar | Dashboard Admin |
+| --- | --- | --- |
+| [![Halaman SPMB](docs/screenshots/spmb.png)](docs/screenshots/spmb.png) | [![Dashboard pendaftar](docs/screenshots/dashboard-pendaftar.png)](docs/screenshots/dashboard-pendaftar.png) | [![Dashboard admin](docs/screenshots/admin-dashboard.png)](docs/screenshots/admin-dashboard.png) |
+| Akses awal untuk calon murid dan orang tua. | Pendaftar melengkapi formulir, dokumen, dan memantau status. | Admin melihat ringkasan pendaftaran dan mengelola website. |
+
+Klik tangkapan layar pada tabel untuk melihat gambar ukuran penuh.
+
+## Fitur Unggulan
+
+| Modul | Fitur |
+| --- | --- |
+| **Website publik** | Profil, sejarah, visi dan misi, guru, program unggulan, prestasi, ekstrakurikuler, kegiatan siswa, berita, pengumuman, galeri, dan kontak. |
+| **Pendaftaran online** | Registrasi akun, pengisian biodata calon murid dan data orang tua, unggah berkas, serta pemeriksaan formulir sebelum dikirim. |
+| **Verifikasi pendaftaran** | Admin meninjau berkas, meminta revisi, dan menetapkan keputusan. Pendaftar dapat melihat status serta catatan admin. |
+| **Bukti pendaftaran** | Unduh bukti dalam format PDF dengan kode QR yang mengarah ke halaman verifikasi publik. |
+| **CMS madrasah** | Kelola konten, banner desktop dan seluler, logo, warna website, kontak, serta tautan media sosial. |
+| **Operasional SPMB** | Atur periode dan gelombang, lihat ringkasan pendaftaran, ekspor laporan CSV, dan kelola akun admin melalui super admin. |
+
+Data profil dan konten madrasah mengikuti isi CMS. Status validasi data dijelaskan pada [Catatan Data Demo dan Data Resmi](#catatan-data-demo-dan-data-resmi).
 
 ## Website Publik
 
@@ -490,24 +498,6 @@ Pembayaran online, notifikasi WhatsApp otomatis, seleksi otomatis, penerimaan ot
 5. Periksa Runtime Logs, kesiapan mailer reset password, backup/pemulihan, dan advisory dependency.
 
 Keberhasilan produk dinilai dari kelengkapan konten resmi, kemampuan pendaftar menyelesaikan alur, ketepatan keputusan/status, dan akses dokumen sesuai izin. Target angka dan evaluasi operasional perlu ditetapkan pemilik madrasah; belum ada metrik terukur yang diklaim di sini.
-
-## Screenshot
-
-### Homepage
-
-![Homepage](docs/screenshots/homepage.png)
-
-### Dashboard Admin
-
-![Dashboard Admin](docs/screenshots/admin-dashboard.png)
-
-### Dashboard Pendaftar
-
-![Dashboard Pendaftar](docs/screenshots/dashboard-pendaftar.png)
-
-### Halaman SPMB
-
-![SPMB](docs/screenshots/spmb.png)
 
 ## Author / Pengembang
 
