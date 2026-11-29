@@ -44,30 +44,30 @@ Petugas memeriksa berkas, meminta perbaikan, menetapkan hasil, dan mengekspor la
 
 ## Tampilan Aplikasi
 
-Tangkapan layar diambil dari Laravel lokal dengan Playwright dan data demo SQLite. Klik gambar untuk melihat ukuran penuh.
+Tangkapan layar halaman publik diambil dari [situs Vercel](https://web-profil-miru.vercel.app/) pada 29 November 2026. Galeri dashboard pendaftar dan administrator menggunakan data demo lokal. Klik gambar untuk melihat ukuran penuh.
 
 ### Website Publik
 
+[![Beranda MI Raudlatul Ulum Jabung Wetan](docs/screenshots/live-beranda.jpg)](docs/screenshots/live-beranda.jpg)
+
+**Beranda** · Tampilan situs live dengan banner madrasah, menu utama, dan informasi penerimaan.
+
 <table>
   <tr>
-    <td width="50%"><a href="docs/screenshots/demo-beranda.png"><img src="docs/screenshots/demo-beranda.png" alt="Beranda" width="100%"></a><br><strong>Beranda</strong><br><sub>Identitas dan navigasi madrasah.</sub></td>
-    <td width="50%"><a href="docs/screenshots/demo-informasi-spmb.png"><img src="docs/screenshots/demo-informasi-spmb.png" alt="Informasi SPMB" width="100%"></a><br><strong>Informasi SPMB</strong><br><sub>Ringkasan penerimaan pada beranda.</sub></td>
+    <td width="50%"><a href="docs/screenshots/live-informasi-spmb.jpg"><img src="docs/screenshots/live-informasi-spmb.jpg" alt="Informasi SPMB" width="100%"></a><br><strong>Informasi SPMB</strong><br><sub>Ringkasan penerimaan pada beranda.</sub></td>
+    <td width="50%"><a href="docs/screenshots/live-profil.jpg"><img src="docs/screenshots/live-profil.jpg" alt="Profil" width="100%"></a><br><strong>Profil</strong><br><sub>Identitas dan pengenalan madrasah.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="docs/screenshots/demo-profil.png"><img src="docs/screenshots/demo-profil.png" alt="Profil" width="100%"></a><br><strong>Profil</strong><br><sub>Identitas dan pengenalan madrasah.</sub></td>
-    <td width="50%"><a href="docs/screenshots/demo-program.png"><img src="docs/screenshots/demo-program.png" alt="Program unggulan" width="100%"></a><br><strong>Program unggulan</strong><br><sub>Program pendidikan yang dipublikasikan.</sub></td>
+    <td width="50%"><a href="docs/screenshots/live-program.jpg"><img src="docs/screenshots/live-program.jpg" alt="Program unggulan" width="100%"></a><br><strong>Program unggulan</strong><br><sub>Program pendidikan yang dipublikasikan.</sub></td>
+    <td width="50%"><a href="docs/screenshots/live-berita.jpg"><img src="docs/screenshots/live-berita.jpg" alt="Berita" width="100%"></a><br><strong>Berita</strong><br><sub>Daftar publikasi madrasah.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="docs/screenshots/demo-berita.png"><img src="docs/screenshots/demo-berita.png" alt="Berita" width="100%"></a><br><strong>Berita</strong><br><sub>Daftar publikasi madrasah.</sub></td>
-    <td width="50%"><a href="docs/screenshots/demo-kegiatan.png"><img src="docs/screenshots/demo-kegiatan.png" alt="Kegiatan siswa" width="100%"></a><br><strong>Kegiatan siswa</strong><br><sub>Kegiatan dan dokumentasi.</sub></td>
+    <td width="50%"><a href="docs/screenshots/live-kegiatan.jpg"><img src="docs/screenshots/live-kegiatan.jpg" alt="Kegiatan siswa" width="100%"></a><br><strong>Kegiatan siswa</strong><br><sub>Kegiatan dan dokumentasi.</sub></td>
+    <td width="50%"><a href="docs/screenshots/live-galeri.jpg"><img src="docs/screenshots/live-galeri.jpg" alt="Galeri" width="100%"></a><br><strong>Galeri</strong><br><sub>Daftar album madrasah.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="docs/screenshots/demo-galeri.png"><img src="docs/screenshots/demo-galeri.png" alt="Galeri" width="100%"></a><br><strong>Galeri</strong><br><sub>Daftar album madrasah.</sub></td>
-    <td width="50%"><a href="docs/screenshots/demo-login.png"><img src="docs/screenshots/demo-login.png" alt="Login" width="100%"></a><br><strong>Login</strong><br><sub>Akses akun pendaftar dan admin.</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="docs/screenshots/demo-registrasi.png"><img src="docs/screenshots/demo-registrasi.png" alt="Registrasi" width="100%"></a><br><strong>Registrasi</strong><br><sub>Pembuatan akun pendaftar.</sub></td>
-    <td width="50%"></td>
+    <td width="50%"><a href="docs/screenshots/live-login.jpg"><img src="docs/screenshots/live-login.jpg" alt="Login" width="100%"></a><br><strong>Login</strong><br><sub>Akses akun pendaftar dan admin.</sub></td>
+    <td width="50%"><a href="docs/screenshots/live-registrasi.jpg"><img src="docs/screenshots/live-registrasi.jpg" alt="Registrasi" width="100%"></a><br><strong>Registrasi</strong><br><sub>Pembuatan akun pendaftar.</sub></td>
   </tr>
 </table>
 
