@@ -20,7 +20,7 @@
         <div class="rounded-2xl bg-primary p-7 text-white">
             <h2 class="text-2xl text-white">Lokasi Madrasah</h2>
             @if($publicMapsUrl)
-                <iframe src="{{ $publicMapsUrl }}" title="Lokasi Madrasah di Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen class="mt-4 h-80 w-full rounded-xl border-0"></iframe>
+                <x-school-map :url="$publicMapsUrl" class="mt-4 h-80" />
             @else
                 <p class="mt-4 leading-7 text-teal-50">Peta lokasi belum tersedia. Silakan hubungi madrasah untuk petunjuk lokasi.</p>
             @endif

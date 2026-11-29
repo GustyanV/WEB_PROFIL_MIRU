@@ -1,6 +1,7 @@
 <?php
 namespace App\Providers;
 
+use App\Models\AdmissionPeriod;
 use App\Models\SchoolProfile;
 use App\Models\SocialMedia;
 use App\Rules\GoogleMapsEmbedUrl;
@@ -47,6 +48,19 @@ class AppServiceProvider extends ServiceProvider
                 ]);
             }
             $view->with($request->attributes->get('public_contact_data'));
+
+            if ($view->name() === 'components.site-footer') {
+                $today = today()->toDateString();
+                $registrationOpen = AdmissionPeriod::where('is_active', true)
+                    ->whereDate('start_date', '<=', $today)
+                    ->whereDate('end_date', '>=', $today)
+                    ->whereHas('waves', fn ($query) => $query->where('is_active', true)
+                        ->whereDate('start_date', '<=', $today)
+                        ->whereDate('end_date', '>=', $today))
+                    ->exists();
+
+                $view->with('footerRegistrationOpen', $registrationOpen);
+            }
         });
     }
 }
