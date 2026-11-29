@@ -1,12 +1,24 @@
+<div align="center">
+
 # MI Raudlatul Ulum Jabung Wetan
 
-Website profil madrasah dan Sistem Penerimaan Murid Baru (SPMB) online. Keluarga dapat mengenal madrasah, mengajukan pendaftaran, dan memantau hasilnya. Admin mengelola konten website dan memproses pendaftaran melalui dashboard.
+**Website Profil Madrasah dan Sistem Penerimaan Murid Baru (SPMB) Online**
 
-**[Buka website live](https://web-profil-miru.vercel.app/)** · [Tampilan produk](#tampilan-produk) · [Fitur unggulan](#fitur-unggulan) · [Instalasi lokal](#instalasi-project)
+[![Laravel 9](https://img.shields.io/badge/Laravel-9.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](composer.json)
+[![Tailwind CSS 3](https://img.shields.io/badge/Tailwind_CSS-3.x-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](package.json)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL_%26_Storage-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](docs/SUPABASE_SETUP.md)
+[![Vercel](https://img.shields.io/badge/Vercel-Deployment-000000?style=for-the-badge&logo=vercel&logoColor=white)](vercel.json)
 
-**Teknologi utama** · Laravel 9 · Blade · Tailwind CSS · Alpine.js · Supabase · Vercel
+[Website](https://web-profil-miru.vercel.app/) · [Tampilan Aplikasi](#tampilan-aplikasi) · [Instalasi Lokal](#panduan-instalasi-lokal) · [Dokumentasi](#dokumentasi-pendukung)
 
-## Tampilan Produk
+</div>
+
+## Ringkasan Proyek
+
+Website ini menyediakan informasi madrasah dan layanan penerimaan murid baru dalam satu tempat. Orang tua atau wali dapat mengenal madrasah, mengisi pendaftaran, mengunggah dokumen, dan memantau hasil. Admin mengelola konten publik, jadwal penerimaan, verifikasi berkas, dan laporan melalui dashboard.
+
+
+## Tampilan Aplikasi
 
 [![Beranda MI Raudlatul Ulum Jabung Wetan](docs/screenshots/homepage.png)](https://web-profil-miru.vercel.app/)
 
@@ -19,7 +31,7 @@ Website profil madrasah dan Sistem Penerimaan Murid Baru (SPMB) online. Keluarga
 
 Klik tangkapan layar pada tabel untuk melihat gambar ukuran penuh.
 
-## Fitur Unggulan
+## Fitur Aplikasi
 
 | Modul | Fitur |
 | --- | --- |
@@ -96,6 +108,54 @@ Banner desktop digunakan sebagai fallback jika banner mobile belum diunggah. Per
 
 Pengunjung tanpa login dapat membuka website publik dan halaman verifikasi QR. Akun admin/super admin yang tidak aktif ditolak saat login dan mengakses area admin.
 
+
+## Alur Sistem
+
+### Alur Pendaftar
+
+```mermaid
+flowchart TD
+    A["Buka informasi SPMB di beranda"] --> B["Daftar akun dan masuk"]
+    B --> C["Isi biodata calon murid dan data orang tua"]
+    C --> D["Unggah dokumen dan periksa formulir"]
+    D --> E{"Periode dan gelombang aktif?"}
+    E -->|Tidak| F["Pendaftaran belum dapat dikirim"]
+    E -->|Ya| G["Kirim pendaftaran"]
+    G --> H["Pantau status dan catatan admin"]
+    H -->|Diminta revisi| C
+    H --> I["Unduh bukti PDF dengan QR verifikasi"]
+```
+
+### Alur Admin
+
+```mermaid
+flowchart TD
+    A["Masuk melalui /login"] --> B["Buka dashboard /admin"]
+    B --> C["Kelola konten, periode, dan gelombang"]
+    B --> D["Buka daftar pendaftar"]
+    D --> E["Mulai pemeriksaan"]
+    E --> F{"Hasil pemeriksaan"}
+    F -->|Perlu perbaikan| G["Minta revisi dengan catatan"]
+    G -->|Pendaftar mengirim ulang| D
+    F -->|Berkas sesuai| H["Verifikasi"]
+    H --> I["Tetapkan diterima atau ditolak dengan catatan penolakan"]
+```
+
+## Arsitektur Sistem
+
+```mermaid
+flowchart LR
+    A["Browser pengunjung, pendaftar, dan admin"] --> B["Vercel"]
+    B --> C["Laravel melalui api/index.php"]
+    C --> D[("Supabase PostgreSQL")]
+    C --> E[("Supabase Storage: media publik")]
+    C --> F[("Supabase Storage: dokumen privat")]
+    C --> G["Blade, bukti PDF, dan verifikasi QR"]
+```
+
+Laravel menangani autentikasi sesi, pembatasan akses berdasarkan peran, dan pemeriksaan kepemilikan berkas pendaftar. Media CMS memakai disk `public`, sementara dokumen SPMB dilayani melalui route aplikasi dari disk privat `spmb`. Lihat [panduan deployment](docs/VERCEL_SUPABASE_DEPLOYMENT.md).
+
+
 ## Teknologi yang Digunakan
 
 - Laravel 9 (versi terkunci 9.52.22), PHP sesuai `composer.lock`.
@@ -109,7 +169,39 @@ Pengunjung tanpa login dapat membuka website publik dan halaman verifikasi QR. A
 
 Gunakan `composer install` dan `npm ci` agar versi mengikuti lockfile. Simple QRCode sudah diganti dengan renderer SVG langsung; fitur PDF/logo production dirancang berjalan tanpa extension GD.
 
-## Persyaratan Sistem
+## Struktur Proyek
+
+```text
+app/
+  Database/             Compatibility layer koneksi PostgreSQL
+  Providers/            Registrasi layanan dan binding PostgreSQL
+  Support/              QR SVG, logo PDF, runtime dan diagnostik Vercel
+  Http/Controllers/     Controller publik, autentikasi, pendaftar, dan admin
+  Http/Middleware/      Pembatasan akses termasuk role
+  Models/               Model CMS dan SPMB
+database/
+  migrations/           Perubahan skema database
+  seeders/              Bootstrap minimal dan data demo terpisah
+docs/                   Audit, checklist, dan dokumentasi pendukung
+api/index.php           Entrypoint Laravel pada Vercel
+vercel.json             Konfigurasi runtime dan routing deployment
+scripts/vercel-check.php Pemeriksaan platform dan konfigurasi build
+public/                 Document root lokal serta aset publik
+resources/
+  views/                Blade publik, admin, dan dashboard pendaftar
+  css/                  Stylesheet
+  js/                   JavaScript
+routes/web.php          Route aplikasi
+storage/app/public/     Penyimpanan unggahan
+tests/Feature/          Pengujian fitur
+tests/Unit/             Regresi platform, routing, PDF, dan binding
+tests/Integration/      Tes live Supabase dengan opt-in eksplisit
+tests/Browser/          Harness Canvas logo dan bukti PDF
+```
+
+## Panduan Instalasi Lokal
+
+### Persyaratan Sistem
 
 - Composer dan PHP yang memenuhi seluruh dependency dalam `composer.lock`; deklarasi aplikasi adalah `^8.0.2`, bukan jaminan semua versi PHP terbaru kompatibel.
 - Production Vercel ditargetkan pada PHP 8.2.20; guard project menerima PHP 8.2.x.
@@ -129,9 +221,14 @@ composer check-platform-reqs --no-dev
 
 PHP lokal yang tercatat pada audit sebelumnya adalah 8.0.30. Hasil tes lokal tidak otomatis membuktikan kompatibilitas runtime Vercel.
 
-## Instalasi Project
+### Instalasi Dependensi
 
-Gunakan repository yang sudah ada, lalu jalankan dari direktori yang berisi file artisan. Tidak perlu membuat project Laravel baru.
+Jika belum memiliki salinan proyek, clone repositori terlebih dahulu. Jika sudah, jalankan langsung dari folder yang berisi file `artisan`.
+
+```powershell
+git clone https://github.com/GustyanV/WEB_PROFIL_MIRU.git
+cd WEB_PROFIL_MIRU
+```
 
 ```powershell
 composer install
@@ -152,7 +249,7 @@ php artisan key:generate
 
 Jangan mengganti APP_KEY pada instalasi existing karena dapat memengaruhi data terenkripsi dan sesi. Lanjutkan dengan konfigurasi database, migration, seeder yang sesuai, serta storage link di bawah.
 
-## Konfigurasi .env
+### Konfigurasi .env
 
 Contoh untuk pengembangan lokal; sesuaikan kredensial database dengan lingkungan masing-masing:
 
@@ -192,7 +289,7 @@ Nama wajib diisi, email harus valid dan unik, serta password minimal 12 karakter
 
 Untuk production, gunakan APP_ENV=production, APP_DEBUG=false, APP_URL domain HTTPS sebenarnya, dan kredensial server yang sesuai. Jangan commit .env atau rahasia ke repository.
 
-### Konfigurasi production Vercel dan Supabase
+#### Konfigurasi production Vercel dan Supabase
 
 Simpan nilai asli melalui Environment Variables Vercel, bukan README, JavaScript, atau Git. Jangan mengganti `APP_KEY` existing. `.env` dan `.env.supabase` harus tetap privat.
 
@@ -223,7 +320,7 @@ Contoh port `6543` berlaku untuk transaction pooler; gunakan host, port, usernam
 
 Reset password memerlukan pengiriman email yang dikonfigurasi; `MAIL_MAILER=log` hanya untuk lokal dan tidak mengirim email ke pengguna.
 
-## Setup Database
+### Setup Database
 
 Production menggunakan Supabase PostgreSQL yang sudah tersedia. Jangan membuat ulang atau mereset database existing. Konfigurasi MySQL berikut hanya pilihan untuk instalasi lokal baru:
 
@@ -266,7 +363,7 @@ Akun tersebut hanya tersedia jika DevelopmentSeeder dijalankan. Seeder menggunak
 
 Periode dan gelombang demo dibuat tidak aktif. Atur tanggal dan aktifkan melalui admin sebelum mencoba pengiriman pendaftaran.
 
-## Migration
+### Migration
 
 Jalankan migration tambahan tanpa menghapus data:
 
@@ -277,7 +374,7 @@ php artisan migrate:status
 
 Migration mencakup tabel konten CMS, hero/banner, pengguna, pendaftaran, dokumen, periode, dan gelombang. Jangan menggunakan migrate:fresh, db:wipe, atau reset database pada instalasi existing.
 
-## Storage Link
+### Storage Link
 
 Untuk disk lokal saja, hubungkan media publik:
 
@@ -293,7 +390,7 @@ Untuk endpoint, URL publik, dan pemindahan file lama, lihat [setup Storage](docs
 
 `spmb:privatize-documents` hanya untuk migrasi dokumen lokal lama setelah backup dan peninjauan. Perintah ini dapat menghapus salinan publik setelah verifikasi; jangan digunakan sebagai alat transfer cloud.
 
-### Logo website dan logo PDF tanpa GD
+#### Logo website dan logo PDF tanpa GD
 
 Website mempertahankan logo PNG/JPEG/WebP asli. CMS Profil Madrasah dan Pengaturan Website menyiapkan JPEG khusus PDF melalui Canvas browser, dengan latar putih dan proporsi asli. Admin wajib memeriksa preview sebelum menyetujui. JPEG input dipakai langsung; PNG/WebP memerlukan pasangan JPEG. JPEG bersifat lossy dan tidak menyimpan transparansi; file asli website tetap dipertahankan.
 
@@ -305,7 +402,7 @@ php artisan spmb:check-pdf-logo
 
 Bukti pendaftar dan PDF admin memakai template yang sama serta QR SVG. Lihat [implementasi dan pengujian logo tanpa GD](docs/VERCEL_GDLESS_LOGO_2026-11-15.md).
 
-## Menjalankan Vite
+### Menjalankan Vite
 
 Jalankan pada terminal terpisah selama pengembangan:
 
@@ -321,7 +418,7 @@ npm run build
 
 Akses website melalui alamat Laravel. Server Vite menyediakan aset saat pengembangan; hasil build tersimpan di public/build/.
 
-## Menjalankan Laravel
+### Menjalankan Laravel
 
 ```powershell
 php artisan serve
@@ -336,7 +433,7 @@ Alamat default:
 
 Gunakan dua terminal untuk Laravel dan Vite. Jika menggunakan port berbeda, sesuaikan APP_URL.
 
-## Testing
+## Pengujian dan Kualitas Kode
 
 Jalankan suite lokal pada lingkungan pengujian yang terpisah:
 
@@ -371,61 +468,16 @@ Tes live Supabase memerlukan opt-in eksplisit dan `.env.supabase` privat. Baca p
 
 Uji manual meliputi login per role, edit CMS lalu cek homepage, upload dokumen, submit/revisi/verifikasi, hasil diterima/ditolak, PDF dengan logo, pemindaian QR, export CSV, dan tampilan mobile. Gunakan data uji dan periode/gelombang yang valid.
 
-## Struktur Folder Singkat
 
-```text
-app/
-  Database/             Compatibility layer koneksi PostgreSQL
-  Providers/            Registrasi layanan dan binding PostgreSQL
-  Support/              QR SVG, logo PDF, runtime dan diagnostik Vercel
-  Http/Controllers/     Controller publik, autentikasi, pendaftar, dan admin
-  Http/Middleware/      Pembatasan akses termasuk role
-  Models/               Model CMS dan SPMB
-database/
-  migrations/           Perubahan skema database
-  seeders/              Bootstrap minimal dan data demo terpisah
-docs/                   Audit, checklist, dan dokumentasi pendukung
-api/index.php           Entrypoint Laravel pada Vercel
-vercel.json             Konfigurasi runtime dan routing deployment
-scripts/vercel-check.php Pemeriksaan platform dan konfigurasi build
-public/                 Document root lokal serta aset publik
-resources/
-  views/                Blade publik, admin, dan dashboard pendaftar
-  css/                  Stylesheet
-  js/                   JavaScript
-routes/web.php          Route aplikasi
-storage/app/public/     Penyimpanan unggahan
-tests/Feature/          Pengujian fitur
-tests/Unit/             Regresi platform, routing, PDF, dan binding
-tests/Integration/      Tes live Supabase dengan opt-in eksplisit
-tests/Browser/          Harness Canvas logo dan bukti PDF
-```
+## Progres Proyek
 
-## Status Project
+| Area | Kondisi berdasarkan kode dan dokumentasi |
+| --- | --- |
+| Website publik dan CMS | Profil, konten madrasah, banner, pengaturan website, dan media tersedia. Struktur organisasi masih menunggu data resmi dan halaman kurikulum masih statis. |
+| SPMB | Pendaftaran, unggah dokumen privat, revisi, keputusan, bukti PDF dengan QR, serta laporan CSV tersedia. |
+| Deployment | Konfigurasi Vercel dan Supabase tersedia di repositori. Alur produksi perlu diperiksa setelah deployment. |
+| Finalisasi data | Pemilik madrasah perlu memvalidasi konten resmi dan jadwal penerimaan sebelum digunakan secara operasional. |
 
-Dokumentasi diperbarui 16 November 2026 berdasarkan implementasi repository. Modul utama website publik, CMS, dan SPMB sudah tersedia. Deployment Vercel pernah dilaporkan Ready; status Ready tidak membuktikan seluruh halaman dan alur production sudah lolos uji. Perubahan terbaru tetap memerlukan smoke test setelah deployment yang disetujui pemilik.
-
-Penyempurnaan deployment yang sudah ada dalam kode:
-
-- Entrypoint Laravel `api/index.php` dan routing root eksplisit sebelum aset statis. Request PHP publik, dotfile, dan storage lokal ditolak; aset aman diizinkan secara eksplisit tanpa `filesystem` catch-all.
-- Disk S3 publik/privat terpisah dan penanganan endpoint Supabase yang terduplikasi.
-- QR SVG dan pasangan JPEG logo PDF untuk runtime tanpa GD.
-- Diagnostik exception aman di Vercel Runtime Logs tanpa menampilkan stack/error mentah pada pengguna.
-- Compatibility layer Boolean khusus PostgreSQL agar binding true/false valid; MySQL tidak diubah dan vendor tidak dipatch.
-
-Panduan pendukung:
-
-- [Deployment Vercel + Supabase](docs/VERCEL_SUPABASE_DEPLOYMENT.md), [setup database](docs/SUPABASE_SETUP.md), dan [checklist deployment](docs/DEPLOYMENT_CHECKLIST.md).
-- [Perbaikan routing](docs/VERCEL_ROUTING_FIX_2026-11-15.md).
-- [Diagnostik exception](docs/VERCEL_EXCEPTION_DIAGNOSTICS_2026-11-15.md).
-- [Kompatibilitas Boolean PostgreSQL](docs/POSTGRES_BOOLEAN_COMPATIBILITY_2026-11-15.md).
-- [Logo PDF tanpa GD](docs/VERCEL_GDLESS_LOGO_2026-11-15.md).
-
-Dokumen audit bertanggal menggambarkan kondisi saat audit; beberapa panduan awal masih menyebut rancangan lama. Konfigurasi dan implementasi terkini menjadi acuan utama.
-
-Finalisasi data resmi, pengujian production, dan penanganan advisory dependency masih perlu ditinjau. Lihat [catatan keamanan dependency](docs/SECURITY_DEPENDENCY_UPGRADE_2026-10-19.md) serta [hasil audit tersimpan](docs/security-audit/after.json); file audit tersebut bukan audit baru pada tanggal pembaruan README. Dokumentasi ini tidak menyatakan aplikasi bebas kerentanan.
-
-Struktur organisasi belum memiliki data resmi dan kurikulum masih statis; keduanya belum boleh dianggap sebagai CMS lengkap.
 
 ## Catatan Data Demo dan Data Resmi
 
@@ -438,6 +490,17 @@ Belum ada sumber data resmi madrasah yang diberikan untuk finalisasi. Nama, kont
 - Tinjau dan ganti konten melalui CMS berdasarkan dokumen resmi yang disetujui.
 
 Gunakan [checklist data sekolah](docs/DATA_SEKOLAH_CHECKLIST.md) dan [audit data sekolah](docs/AUDIT_DATA_SEKOLAH.md) sebagai panduan finalisasi.
+
+
+## Dokumentasi Pendukung
+
+- [Deployment Vercel dan Supabase](docs/VERCEL_SUPABASE_DEPLOYMENT.md), [setup database](docs/SUPABASE_SETUP.md), dan [checklist deployment](docs/DEPLOYMENT_CHECKLIST.md).
+- [Penyimpanan Supabase](docs/SUPABASE_STORAGE_SETUP.md) dan [finalisasi konfigurasi](docs/FINALISASI_SUPABASE_2026-11-14.md).
+- [Routing Vercel](docs/VERCEL_ROUTING_FIX_2026-11-15.md), [diagnostik exception](docs/VERCEL_EXCEPTION_DIAGNOSTICS_2026-11-15.md), dan [kompatibilitas Boolean PostgreSQL](docs/POSTGRES_BOOLEAN_COMPATIBILITY_2026-11-15.md).
+- [Logo PDF tanpa GD](docs/VERCEL_GDLESS_LOGO_2026-11-15.md) dan [audit tampilan responsif](docs/AUDIT_RESPONSIVE_2026-11-09.md).
+- [Catatan keamanan dependency](docs/SECURITY_DEPENDENCY_UPGRADE_2026-10-19.md) dan [hasil audit tersimpan](docs/security-audit/after.json).
+- [PRD proyek](#prd---product-requirements-document).
+
 
 ## PRD - Product Requirements Document
 
